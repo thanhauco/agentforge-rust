@@ -8,6 +8,7 @@ use std::time::Instant;
 use crate::config::{Config, AgentConfig};
 use crate::apis::ModelProvider;
 use crate::utils::PromptProcessor;
+use crate::model_factory::ModelFactory;
 
 /// Core data structure for agent execution
 #[derive(Debug, Clone)]
@@ -334,8 +335,8 @@ impl Agent for BaseAgent {
     }
 
     async fn get_model(&self) -> Result<Box<dyn ModelProvider>> {
-        // This would be implemented to return the actual model provider
-        Err(anyhow!("Model provider not configured for BaseAgent"))
+        // Use the model factory to create the appropriate provider
+        ModelFactory::create_provider(&self.config.model)
     }
 }
 

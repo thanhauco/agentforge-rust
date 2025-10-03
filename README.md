@@ -1,7 +1,7 @@
 # AgentForge Rust
 
 [![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](https://www.gnu.org/licenses/gpl-3.0)
-[![Rust](https://github.com/yourusername/agentforge-rust/actions/workflows/rust.yml/badge.svg)](https://github.com/yourusername/agentforge-rust/actions)
+[![Rust](https://github.com/thanhauco/agentforge-rust/actions/workflows/rust.yml/badge.svg)](https://github.com/thanhauco/agentforge-rust/actions)
 [![Crates.io](https://img.shields.io/crates/v/agentforge-rust)](https://crates.io/crates/agentforge-rust)
 [![Documentation](https://docs.rs/agentforge-rust/badge.svg)](https://docs.rs/agentforge-rust)
 
@@ -15,8 +15,11 @@ A high-performance, extensible framework for building and managing AI agents in 
 - 🛠️ **Extensible architecture** with trait-based design
 - 📊 **Execution tracing** for debugging and analysis
 - 🔄 **State management** with configurable transitions
-- 📝 **Template-based** prompt management
-- 🔌 **Model-agnostic** design with support for multiple LLM providers
+- 📝 **Template-based** prompt management with variable substitution
+- 🔌 **Multiple LLM providers**: OpenAI, Anthropic, and Ollama (local models)
+- 🔑 **Secure API key management** via environment variables
+- 🔁 **Automatic retry logic** with exponential backoff
+- 🖼️ **Multi-modal support** for vision-capable models
 
 ## Getting Started
 
@@ -37,9 +40,23 @@ agentforge-rust = "0.1.0"
 Or install from source:
 
 ```bash
-git clone https://github.com/yourusername/agentforge-rust.git
+git clone https://github.com/thanhauco/agentforge-rust.git
 cd agentforge-rust
 cargo build --release
+```
+
+### Environment Setup
+
+Set up your API keys as environment variables:
+
+```bash
+# For OpenAI
+export OPENAI_API_KEY="your-openai-api-key"
+
+# For Anthropic
+export ANTHROPIC_API_KEY="your-anthropic-api-key"
+
+# Ollama runs locally and doesn't require an API key
 ```
 
 ## Core Concepts
@@ -60,6 +77,27 @@ Agents are the core building blocks that process inputs and produce outputs. Eac
 - **MemoryManager**: Handles conversation state
 - **TransitionResolver**: Manages state transitions
 - **ParsingProcessor**: Processes model outputs
+- **ModelFactory**: Creates appropriate model providers based on configuration
+
+### Supported LLM Providers
+
+#### OpenAI
+
+- GPT-4, GPT-4 Turbo
+- GPT-3.5 Turbo
+- Vision models (GPT-4 Vision)
+
+#### Anthropic
+
+- Claude 3 (Opus, Sonnet, Haiku)
+- Claude 2.1, Claude 2.0
+- Multi-modal support for Claude 3
+
+#### Ollama
+
+- Any locally-hosted model (Llama 2, Mistral, etc.)
+- Vision models (LLaVA)
+- No API key required
 
 ## Usage Example
 
@@ -90,16 +128,68 @@ async fn main() {
 
 ## Configuration
 
-AgentForge uses YAML configuration files for agent settings. Example configuration:
+AgentForge uses YAML configuration files for agent settings. Create a `.agentforge/` directory in your project root.
+
+### Example Agent Configuration
 
 ```yaml
 name: example_agent
-description: An example agent
+settings:
+  system:
+    debug:
+      mode: false
+      simulated_response: null
+    persona:
+      enabled: false
+    misc:
+      on_the_fly: false
 model:
+  name: gpt-4
   provider: openai
-  model: gpt-4
-temperature: 0.7
-max_tokens: 1000
+  params:
+    temperature: 0.7
+    max_tokens: 1000
+prompts:
+  main: "You are a helpful assistant. User query: {query}"
+params:
+  temperature: 0.7
+  max_tokens: 1000
+parse_response_as: json
+```
+
+### Supported Providers
+
+**OpenAI:**
+
+```yaml
+model:
+  name: gpt-4
+  provider: openai
+  params:
+    temperature: 0.7
+    max_tokens: 2000
+```
+
+**Anthropic:**
+
+```yaml
+model:
+  name: claude-3-sonnet-20240229
+  provider: anthropic
+  params:
+    temperature: 1.0
+    max_tokens: 4096
+```
+
+**Ollama (Local):**
+
+```yaml
+model:
+  name: llama2
+  provider: ollama
+  params:
+    temperature: 0.8
+    endpoint: http://localhost:11434/api/generate
 ```
 
 ## Documentation
@@ -121,8 +211,7 @@ This project is licensed under the GPL-3.0 License - see the [LICENSE](LICENSE) 
 
 ---
 
-<p align="center">
-  <a href="https://github.com/yourusername/agentforge-rust">GitHub</a> | 
-  <a href="https://crates.io/crates/agentforge-rust">Crates.io</a> | 
-  <a href="https://docs.rs/agentforge-rust">Documentation</a>
-</p>
+**Links:**
+[GitHub](https://github.com/thanhauco/agentforge-rust) |
+[Crates.io](https://crates.io/crates/agentforge-rust) |
+[Documentation](https://docs.rs/agentforge-rust)
