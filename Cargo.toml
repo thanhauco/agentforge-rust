@@ -1,0 +1,31 @@
+[package]
+name = "agentforge-rust"
+version = "0.1.0"
+edition = "2021"
+description = "AI-driven task automation system written in Rust"
+authors = ["Assistant <assistant@example.com>"]
+license = "GPL-3.0-or-later"
+keywords = ["ai", "agents", "automation", "llm"]
+categories = ["command-line-utilities", "api-bindings"]
+
+[dependencies]
+tokio = { version = "1.0", features = ["full"] }
+serde = { version = "1.0", features = ["derive"] }
+serde_yaml = "0.9"
+serde_json = "1.0"
+anyhow = "1.0"
+thiserror = "1.0"
+async-trait = "0.1"
+reqwest = { version = "0.11", features = ["json", "multipart"] }
+log = "0.4"
+env_logger = "0.10"
+regex = "1.10"
+base64 = "0.21"
+uuid = { version = "1.0", features = ["v4"] }
+chrono = { version = "0.4", features = ["serde"] }
+clap = { version = "4.0", features = ["derive"] }
+futures = "0.3"
+dashmap = "5.5"
+
+[dev-dependencies]
+tempfile = "3.0"
